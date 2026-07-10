@@ -1,0 +1,4 @@
+# Ignore tectonic executable
+tectonic.exe
+# Ignore git lock files or temp files
+.git/
