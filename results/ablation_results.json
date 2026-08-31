@@ -1,0 +1,258 @@
+{
+  "Full_Proposed_Hybrid": {
+    "display_name": "Proposed Hybrid (CNN-LSTM + Attention)",
+    "modality": "Spatial + Temporal (Fused)",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "recall_sensitivity": 1.0,
+      "recall_sensitivity_std": 0.0,
+      "f1_score": 1.0,
+      "f1_score_std": 0.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0,
+      "pr_auc": 1.0,
+      "pr_auc_std": 0.0,
+      "brier_score": 0.0007193798432126641,
+      "brier_score_std": 0.0004779129511067789,
+      "p_value_f1_ttest": 1.0,
+      "statistically_significant": false
+    },
+    "raw_fold_metrics": {
+      "accuracy": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recall_sensitivity": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1_score": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roc_auc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pr_auc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "brier_score": [
+        0.00014695845311507583,
+        0.0011810078285634518,
+        0.0012967439834028482,
+        0.000768090772908181,
+        0.00020409817807376385
+      ]
+    }
+  },
+  "Hybrid_No_Attention": {
+    "display_name": "Hybrid Baseline (No Attention Concat)",
+    "modality": "Spatial + Temporal (Naive)",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "recall_sensitivity": 1.0,
+      "recall_sensitivity_std": 0.0,
+      "f1_score": 1.0,
+      "f1_score_std": 0.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0,
+      "pr_auc": 1.0,
+      "pr_auc_std": 0.0,
+      "brier_score": 0.0013481547182891517,
+      "brier_score_std": 0.0018431466584725139,
+      "p_value_f1_ttest": NaN,
+      "statistically_significant": false
+    },
+    "raw_fold_metrics": {
+      "accuracy": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recall_sensitivity": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1_score": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roc_auc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pr_auc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "brier_score": [
+        0.004988888278603554,
+        0.00038333810516633093,
+        0.0002241098991362378,
+        0.0009799598483368754,
+        0.000164477460202761
+      ]
+    }
+  },
+  "Standalone_Spatial_CNN": {
+    "display_name": "Standalone Spatial CNN",
+    "modality": "Spatial Only (SAR/S2/LST)",
+    "metrics": {
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "recall_sensitivity": 1.0,
+      "recall_sensitivity_std": 0.0,
+      "f1_score": 1.0,
+      "f1_score_std": 0.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0,
+      "pr_auc": 1.0,
+      "pr_auc_std": 0.0,
+      "brier_score": 0.003030728502199054,
+      "brier_score_std": 0.002212184304945576,
+      "p_value_f1_ttest": NaN,
+      "statistically_significant": false
+    },
+    "raw_fold_metrics": {
+      "accuracy": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recall_sensitivity": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1_score": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roc_auc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pr_auc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "brier_score": [
+        0.005306736566126347,
+        0.0005322786746546626,
+        0.002845719689503312,
+        0.00577700138092041,
+        0.0006919061997905374
+      ]
+    }
+  },
+  "Standalone_Temporal_LSTM": {
+    "display_name": "Standalone Temporal LSTM",
+    "modality": "Temporal Only (NASA POWER)",
+    "metrics": {
+      "accuracy": 0.75,
+      "accuracy_std": 0.21134489978863147,
+      "recall_sensitivity": 0.6556164383561643,
+      "recall_sensitivity_std": 0.4225041291668875,
+      "f1_score": 0.5984954193093729,
+      "f1_score_std": 0.2944636541845665,
+      "roc_auc": 0.9043189491569616,
+      "roc_auc_std": 0.11333612477534835,
+      "pr_auc": 0.9049559935379818,
+      "pr_auc_std": 0.11314789911376104,
+      "brier_score": 0.2185746341943741,
+      "brier_score_std": 0.2030793103591256,
+      "p_value_f1_ttest": 0.0526042093756608,
+      "statistically_significant": false
+    },
+    "raw_fold_metrics": {
+      "accuracy": [
+        0.8166666666666667,
+        0.5,
+        0.5,
+        0.9666666666666667,
+        0.9666666666666667
+      ],
+      "recall_sensitivity": [
+        1.0,
+        0.1780821917808219,
+        0.1,
+        1.0,
+        1.0
+      ],
+      "f1_score": [
+        0.875,
+        0.3023255813953488,
+        0.18181818181818182,
+        0.8,
+        0.8333333333333334
+      ],
+      "roc_auc": [
+        0.9864089398973119,
+        0.7376858058874964,
+        0.7975,
+        1.0,
+        1.0
+      ],
+      "pr_auc": [
+        0.991851898101898,
+        0.7706212897246827,
+        0.7623067798633285,
+        1.0,
+        1.0
+      ],
+      "brier_score": [
+        0.08614547550678253,
+        0.43270665407180786,
+        0.4974169433116913,
+        0.0440719798207283,
+        0.03253211826086044
+      ]
+    }
+  }
+}

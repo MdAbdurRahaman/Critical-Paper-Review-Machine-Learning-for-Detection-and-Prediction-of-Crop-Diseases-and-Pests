@@ -1,0 +1,64 @@
+# Configuration for Spatio-Temporal Post-Calamity Crop Disease Forecasting in Bangladesh
+experiment:
+  name: "spatio_temporal_disease_forecasting_bd"
+  seed: 42
+  device: "auto"  # "cuda", "cpu", or "auto"
+
+spatial:
+  patch_size: 32           # 32x32 spatial grid (covering ~320m-1km localized agro-cluster)
+  in_channels: 5           # SAR_VV, SAR_VH, NDVI, NDWI, LST
+  channel_names:
+    - "SAR_VV_backscatter_dB"
+    - "SAR_VH_backscatter_dB"
+    - "Sentinel2_NDVI"
+    - "Sentinel2_NDWI"
+    - "Thermal_LST_celsius"
+  resolution_meters: 10
+
+temporal:
+  sequence_length: 14      # 14 days antecedent atmospheric series leading to calamity t0
+  in_features: 6           # Rainfall, Rainfall Anomaly, Temp, RH, VPD, Wet Persistence
+  feature_names:
+    - "daily_precipitation_mm"
+    - "rainfall_anomaly_mm"
+    - "temperature_mean_c"
+    - "relative_humidity_pct"
+    - "vapor_pressure_deficit_kpa"
+    - "wet_persistence_days"
+
+prediction:
+  horizon_days: 7          # Forecast window: t0 + [5, 7] days post-calamity
+  target_classes: 2        # 0: Low/No Outbreak, 1: High Outbreak Risk
+  outbreak_threshold: 0.5   # Probability cutoff for early alert triggering
+  severity_scale: [0.0, 1.0] # Disease severity index (BRRI standard scale)
+
+model:
+  cnn_backbone: "custom_resnet18_spectral"
+  cnn_hidden_dim: 64
+  lstm_hidden_dim: 64
+  lstm_num_layers: 2
+  bidirectional: true
+  num_attention_heads: 4
+  fusion_dim: 128
+  dropout: 0.30
+
+training:
+  epochs: 15
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 5
+  focal_loss_gamma: 2.0
+  class_weight_pos: 2.5    # Mitigate post-calamity class imbalance
+  task_weights:
+    classification: 0.70
+    severity_regression: 0.30
+
+data:
+  num_samples: 1200        # Comprehensive multi-district historical dataset
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  results_dir: "results"

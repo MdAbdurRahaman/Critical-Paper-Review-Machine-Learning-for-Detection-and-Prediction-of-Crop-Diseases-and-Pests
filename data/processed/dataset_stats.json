@@ -1,0 +1,41 @@
+{
+  "spatial_mean": [
+    -16.271690368652344,
+    -19.838655471801758,
+    0.5727460980415344,
+    -0.1157233938574791,
+    28.314157485961914
+  ],
+  "spatial_std": [
+    5.514792442321777,
+    4.160451889038086,
+    0.22747093439102173,
+    0.3181218206882477,
+    2.2769672870635986
+  ],
+  "temporal_mean": [
+    16.62693977355957,
+    4.360889911651611,
+    27.616064071655273,
+    78.3844223022461,
+    0.8462896943092346,
+    4.132143020629883
+  ],
+  "temporal_std": [
+    21.539325714111328,
+    18.261837005615234,
+    1.7839685678482056,
+    13.526588439941406,
+    0.5669804215431213,
+    3.967860698699951
+  ],
+  "num_samples": 600,
+  "total_outbreaks": 240,
+  "outbreak_rate": 0.4,
+  "data_provenance": {
+    "meteorology": "NASA POWER Agroclimatology (GMAO MERRA-2 / GEOS)",
+    "radar_sar": "Copernicus Sentinel-1 C-band GRD (IW VV/VH)",
+    "optical": "Copernicus Sentinel-2 MSI Level-2A (BOA Reflectance)",
+    "disaster_ground_truth": "Ministry of Disaster Management & Relief (MoDMR) and BRRI/DAE Reports"
+  }
+}

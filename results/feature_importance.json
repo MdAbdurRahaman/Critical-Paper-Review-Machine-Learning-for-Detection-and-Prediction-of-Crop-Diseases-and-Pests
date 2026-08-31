@@ -1,0 +1,95 @@
+{
+  "gradient_attribution": {
+    "spatial_attribution": {
+      "SAR_VV_backscatter": 0.28564610378503374,
+      "SAR_VH_backscatter": 0.32164202026379834,
+      "Sentinel2_NDVI": 0.25785166640895907,
+      "Sentinel2_NDWI": 0.2509673985941505,
+      "Thermal_LST": 0.30601639042933787
+    },
+    "temporal_attribution": {
+      "daily_precipitation": 11.048669965948891,
+      "rainfall_anomaly": 6.1813202035470205,
+      "temperature_mean": 20.617789135876855,
+      "relative_humidity": 17.943639408230176,
+      "vapor_pressure_deficit": 20.131765133286166,
+      "wet_persistence": 22.65469244954736
+    },
+    "spatial_total_share_pct": 1.4221235794812794,
+    "temporal_total_share_pct": 98.57787629643647
+  },
+  "permutation_importance": {
+    "baseline_auc": 1.0,
+    "perm_importance_delta_auc": {
+      "Temporal_Relative_Humidity": 0.12916666666666665,
+      "Temporal_Temperature": 0.04212962962962963,
+      "Spatial_LST": 0.028981481481481497,
+      "Spatial_SAR_VH": 0.02462962962962963,
+      "Temporal_Precipitation": 0.0007407407407407085,
+      "Spatial_SAR_VV": 0.0,
+      "Spatial_NDVI": 0.0,
+      "Spatial_NDWI": 0.0,
+      "Temporal_Rain_Anomaly": 0.0,
+      "Temporal_VPD": 0.0,
+      "Temporal_Wet_Persistence": 0.0
+    }
+  },
+  "temporal_attention_profile": {
+    "days_leadup": [
+      "t-14d",
+      "t-13d",
+      "t-12d",
+      "t-11d",
+      "t-10d",
+      "t-9d",
+      "t-8d",
+      "t-7d",
+      "t-6d",
+      "t-5d",
+      "t-4d",
+      "t-3d",
+      "t-2d",
+      "t-1d"
+    ],
+    "outbreak_mean_attention": [
+      0.07023375481367111,
+      0.07076060771942139,
+      0.07103882730007172,
+      0.07123565673828125,
+      0.07140976935625076,
+      0.07155235856771469,
+      0.07159648090600967,
+      0.07152612507343292,
+      0.07143694907426834,
+      0.07148183137178421,
+      0.07168480008840561,
+      0.07195937633514404,
+      0.07212435454130173,
+      0.07195907086133957
+    ],
+    "normal_mean_attention": [
+      0.07165312021970749,
+      0.07223682850599289,
+      0.07228025794029236,
+      0.07187075912952423,
+      0.07136137038469315,
+      0.07116524875164032,
+      0.0709443911910057,
+      0.07062619179487228,
+      0.07047002762556076,
+      0.07057023048400879,
+      0.07086339592933655,
+      0.07129906862974167,
+      0.07193968445062637,
+      0.0727192834019661
+    ],
+    "peak_attention_day": "t-2d"
+  },
+  "top_predictive_indicators": [
+    "Temporal_Relative_Humidity",
+    "Temporal_Temperature",
+    "Spatial_LST",
+    "Spatial_SAR_VH",
+    "Temporal_Precipitation"
+  ]
+}

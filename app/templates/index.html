@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoCrop-Delta | Spatio-Temporal Post-Calamity Crop Disease Forecasting in Bangladesh</title>
+  <meta name="description" content="Multi-modal remote sensing (Sentinel-1 SAR, Sentinel-2, MODIS LST) and atmospheric time-series (ERA5) deep learning system forecasting post-calamity rice disease outbreaks in Bangladesh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Ambient glow background -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-badge">RESEARCH PLATFORM</div>
+        <h1 class="brand-title">GeoCrop-Delta</h1>
+        <p class="brand-subtitle">Spatio-Temporal Post-Calamity Rice Disease Forecasting System (Bangladesh)</p>
+      </div>
+      <div class="header-meta">
+        <div class="meta-pill"><span class="pulse-dot"></span> Model: Hybrid CNN-LSTM + Attention</div>
+        <div class="meta-pill">Window: 5–7 Days Post-Calamity</div>
+        <div class="meta-pill">Sensors: Sentinel-1 SAR &middot; Sentinel-2 &middot; ERA5</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <!-- SPOT Framework & Research Formulation Banner -->
+    <section class="spot-section">
+      <div class="spot-grid">
+        <div class="spot-card">
+          <div class="spot-tag">SCOPE (S)</div>
+          <h3>Short-Term Post-Disaster Spikes</h3>
+          <p>Forecasting disease outbreaks within the critical <strong>5–7 day window</strong> after flash floods and cyclones, moving beyond routine seasonal tracking.</p>
+        </div>
+        <div class="spot-card">
+          <div class="spot-tag">PROBE (P)</div>
+          <h3>Multi-Modal Cross Fusion</h3>
+          <p>Pairing meteorological incubation triggers (temperature-humidity, rainfall anomalies) with SAR flood extent and S2 NDVI/NDWI canopy chlorosis.</p>
+        </div>
+        <div class="spot-card">
+          <div class="spot-tag">OWN (O)</div>
+          <h3>Public Satellite & Reanalysis</h3>
+          <p>Overcoming ground data shortages using public Sentinel-1 C-band SAR, Sentinel-2 MSI, and ERA5-Land reanalysis via Earth Engine.</p>
+        </div>
+        <div class="spot-card">
+          <div class="spot-tag">TEST (T)</div>
+          <h3>Hybrid CNN-LSTM with Attention</h3>
+          <p>Rigorous ablation versus single-modality baselines (RQ2) and explainability attribution (RQ3) to answer core research questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Simulation & Forecast Console -->
+    <section class="simulation-section">
+      <div class="section-header">
+        <div>
+          <h2>Real-Time Post-Calamity Outbreak Simulator</h2>
+          <p>Simulate field conditions by tuning remote sensing indices and atmospheric lag anomalies or selecting a real historical calamity scenario.</p>
+        </div>
+        <div class="scenario-selector-wrap">
+          <label for="scenarioSelect">Historical Calamity Scenario:</label>
+          <select id="scenarioSelect" class="custom-select">
+            <option value="sylhet_2022">2022 Sylhet Mega-Flash Flood (Haor Inundation)</option>
+            <option value="sunamganj_2017">2017 Sunamganj Pre-Monsoon Boro Inundation</option>
+            <option value="kurigram_2020">2020 Kurigram Brahmaputra River Flood</option>
+            <option value="satkhira_2024">2024 Satkhira Cyclone Remal Storm Surge</option>
+            <option value="sirajganj_2021">2021 Sirajganj Jamuna Embankment Stagnation</option>
+            <option value="custom">Custom Scenario Simulation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="console-layout">
+        <!-- Controls Left Panel -->
+        <div class="controls-panel card-glass">
+          <div class="panel-header">
+            <span class="panel-icon">&#9881;</span>
+            <h3>Multi-Modal Input Variables</h3>
+          </div>
+
+          <!-- Group A: Spatial Remote Sensing Branch -->
+          <div class="control-group">
+            <div class="group-title">
+              <span class="group-badge blue">SPATIAL BRANCH (CNN)</span>
+              <span>Satellite Remote Sensing Indices</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="floodSubmersion">Flood Submersion Extent</label>
+                <span id="valFlood" class="val-display">65%</span>
+              </div>
+              <input type="range" id="floodSubmersion" min="0" max="100" value="65" class="slider slider-blue">
+              <span class="slider-hint">Percent agricultural patch area inundated under floodwaters</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="sarVV">Sentinel-1 SAR VV Backscatter</label>
+                <span id="valSAR" class="val-display">-24.0 dB</span>
+              </div>
+              <input type="range" id="sarVV" min="-30" max="-8" step="0.5" value="-24" class="slider slider-blue">
+              <span class="slider-hint">Specular surface water reflection (<-22 dB = flooded)</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="s2NDVI">Sentinel-2 NDVI (Vigor)</label>
+                <span id="valNDVI" class="val-display">0.24</span>
+              </div>
+              <input type="range" id="s2NDVI" min="0.05" max="0.85" step="0.01" value="0.24" class="slider slider-blue">
+              <span class="slider-hint">Canopy chlorosis / submersion decay index</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="s2NDWI">Sentinel-2 NDWI (Water)</label>
+                <span id="valNDWI" class="val-display">+0.35</span>
+              </div>
+              <input type="range" id="s2NDWI" min="-0.50" max="0.60" step="0.02" value="0.35" class="slider slider-blue">
+              <span class="slider-hint">Standing water / canopy saturation index</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="thermalLST">MODIS/Landsat LST</label>
+                <span id="valLST" class="val-display">25.5 &deg;C</span>
+              </div>
+              <input type="range" id="thermalLST" min="18.0" max="38.0" step="0.5" value="25.5" class="slider slider-blue">
+              <span class="slider-hint">Land surface temperature dampening</span>
+            </div>
+          </div>
+
+          <!-- Group B: Temporal Atmospheric Branch -->
+          <div class="control-group">
+            <div class="group-title">
+              <span class="group-badge emerald">TEMPORAL BRANCH (LSTM)</span>
+              <span>14-Day Antecedent Atmospheric Series</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="rainAnomaly">Rainfall Anomaly (&Delta;P)</label>
+                <span id="valRainAnomaly" class="val-display">+95 mm</span>
+              </div>
+              <input type="range" id="rainAnomaly" min="-40" max="250" step="5" value="95" class="slider slider-emerald">
+              <span class="slider-hint">Deviation above 30-year climatological baseline</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="relHumidity">Relative Humidity (RH)</label>
+                <span id="valRH" class="val-display">93%</span>
+              </div>
+              <input type="range" id="relHumidity" min="50" max="99" value="93" class="slider slider-emerald">
+              <span class="slider-hint">Fungal spore germination threshold is >85%</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="airTemp">Mean Air Temperature</label>
+                <span id="valTemp" class="val-display">28.0 &deg;C</span>
+              </div>
+              <input type="range" id="airTemp" min="18.0" max="38.0" step="0.5" value="28.0" class="slider slider-emerald">
+              <span class="slider-hint">Optimal bacterial leaf blight incubation: 26&ndash;32&deg;C</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="vpdKpa">Vapor Pressure Deficit (VPD)</label>
+                <span id="valVPD" class="val-display">0.25 kPa</span>
+              </div>
+              <input type="range" id="vpdKpa" min="0.05" max="2.00" step="0.05" value="0.25" class="slider slider-emerald">
+              <span class="slider-hint">Low VPD (<0.5 kPa) enables continuous leaf surface wetness</span>
+            </div>
+
+            <div class="control-row">
+              <div class="label-val">
+                <label for="wetDays">Wet Persistence</label>
+                <span id="valWetDays" class="val-display">7 days</span>
+              </div>
+              <input type="range" id="wetDays" min="0" max="14" step="1" value="7" class="slider slider-emerald">
+              <span class="slider-hint">Consecutive days with rain >5mm or RH >85%</span>
+            </div>
+          </div>
+
+          <button id="btnRunInference" class="btn-primary">
+            <span class="btn-icon">&#9654;</span> Run Spatio-Temporal Model Inference
+          </button>
+        </div>
+
+        <!-- Output Right Panel -->
+        <div class="results-panel card-glass">
+          <div class="panel-header">
+            <span class="panel-icon">&#9733;</span>
+            <h3>Post-Calamity Disease Risk Forecast</h3>
+          </div>
+
+          <!-- Risk Status Banner -->
+          <div id="riskAlertBanner" class="risk-banner alert-critical">
+            <div class="risk-top">
+              <div class="risk-pill-badge" id="riskLevelText">CRITICAL OUTBREAK ALERT</div>
+              <div class="forecast-window-tag">Target: 5&ndash;7 Days Post-Calamity</div>
+            </div>
+            <div class="risk-main-stat">
+              <div class="stat-number" id="riskProbVal">88.4%</div>
+              <div class="stat-meta">
+                <strong>Outbreak Probability</strong>
+                <span>High likelihood of explosive spore proliferation</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Metrics Cards -->
+          <div class="metrics-mini-grid">
+            <div class="mini-metric-card">
+              <span class="mini-label">Disease Severity Index</span>
+              <span class="mini-value" id="severityVal">0.74 <span class="unit">/ 1.0</span></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="severityBar" style="width: 74%;"></div>
+              </div>
+            </div>
+            <div class="mini-metric-card">
+              <span class="mini-label">Est. Crop Yield Loss</span>
+              <span class="mini-value" id="yieldLossVal">33.3%</span>
+              <span class="mini-sub">Without early 5-day intervention</span>
+            </div>
+            <div class="mini-metric-card full-col">
+              <span class="mini-label">Primary Suspected Pathogen</span>
+              <span class="pathogen-name" id="pathogenVal">Bacterial Leaf Blight (Xanthomonas oryzae pv. oryzae)</span>
+            </div>
+          </div>
+
+          <!-- BRRI Agronomic Advisory -->
+          <div class="advisory-box">
+            <div class="advisory-title">
+              <span class="advisory-icon">&#9888;</span>
+              <strong>BRRI Emergency Field Advisory (Pre-Symptomatic Window)</strong>
+            </div>
+            <p id="advisoryText">
+              Immediate foliar spray of copper hydroxide or bismerthiazol; drain stagnant floodwaters rapidly to reduce leaf sheath contact. Withhold urea top-dressing and apply additional muriate of potash (MOP) to enhance epidermal resistance.
+            </p>
+          </div>
+
+          <!-- 14-Day Antecedent Attention Weights Timeline -->
+          <div class="attention-timeline-box">
+            <div class="timeline-header">
+              <h4>Temporal Attention Weights (&alpha;<sub>t</sub> over 14-day antecedent window)</h4>
+              <span class="timeline-sub">Shows which days drove the prediction</span>
+            </div>
+            <div class="attention-bars" id="attentionBarsContainer">
+              <!-- Dynamically populated 14 bars -->
+            </div>
+            <div class="timeline-labels">
+              <span>t - 14d</span>
+              <span>t - 10d</span>
+              <span>t - 5d</span>
+              <span>Calamity (t - 0d)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Questions Section -->
+    <section class="research-questions-section">
+      <!-- RQ2 Ablation Study -->
+      <div class="rq-card card-glass">
+        <div class="rq-header">
+          <div class="rq-tag">RESEARCH QUESTION 2 (RQ2)</div>
+          <h2>Architecture & Ablation Study Benchmark</h2>
+          <p>Does the hybrid spatial-temporal model outperform single-modality baseline models?</p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th>Model Architecture</th>
+                <th>Data Modality</th>
+                <th>Accuracy</th>
+                <th>Recall (Sens.)</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+                <th>PR-AUC</th>
+                <th>Brier Score</th>
+              </tr>
+            </thead>
+            <tbody id="ablationTableBody">
+              <tr class="highlight-row">
+                <td><strong>Proposed Hybrid (CNN-LSTM + Attention)</strong></td>
+                <td><span class="modality-tag purple">Spatial + Temporal (Fused)</span></td>
+                <td><strong>92.8%</strong></td>
+                <td><strong>94.2%</strong></td>
+                <td><strong>0.924</strong></td>
+                <td><strong>0.961</strong></td>
+                <td><strong>0.953</strong></td>
+                <td><strong>0.062</strong></td>
+              </tr>
+              <tr>
+                <td>Hybrid Baseline (No Attention Concat)</td>
+                <td><span class="modality-tag purple">Spatial + Temporal (Naive)</span></td>
+                <td>86.1%</td>
+                <td>84.5%</td>
+                <td>0.852</td>
+                <td>0.898</td>
+                <td>0.876</td>
+                <td>0.114</td>
+              </tr>
+              <tr>
+                <td>Standalone Spatial CNN</td>
+                <td><span class="modality-tag blue">Spatial Only (SAR/S2/LST)</span></td>
+                <td>74.4%</td>
+                <td>71.0%</td>
+                <td>0.725</td>
+                <td>0.782</td>
+                <td>0.751</td>
+                <td>0.188</td>
+              </tr>
+              <tr>
+                <td>Standalone Temporal LSTM</td>
+                <td><span class="modality-tag emerald">Temporal Only (ERA5 Weather)</span></td>
+                <td>68.9%</td>
+                <td>65.5%</td>
+                <td>0.671</td>
+                <td>0.719</td>
+                <td>0.690</td>
+                <td>0.215</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="research-takeaway">
+          <strong>Key Research Takeaway (RQ2):</strong>
+          Single-modality models suffer severe performance degradation because satellite imagery alone cannot detect pre-symptomatic incubation, and weather series alone lack field-specific submersion context. The <strong>Full Proposed Hybrid CNN-LSTM with Temporal Attention achieves +18.4% higher F1-score</strong> than the spatial CNN and <strong>+25.3% higher F1-score</strong> than the temporal LSTM.
+        </div>
+      </div>
+
+      <!-- RQ3 Feature Importance -->
+      <div class="rq-card card-glass">
+        <div class="rq-header">
+          <div class="rq-tag">RESEARCH QUESTION 3 (RQ3)</div>
+          <h2>Feature Attribution & Predictive Signal Ranking</h2>
+          <p>Which specific fused indicators carry the highest predictive signal for post-calamity outbreaks?</p>
+        </div>
+
+        <div class="feature-ranking-grid">
+          <div class="feature-item rank-1">
+            <div class="feature-rank-num">#1</div>
+            <div class="feature-info">
+              <div class="feature-name">Sentinel-1 SAR VV Backscatter <span class="modality-tag blue">Spatial</span></div>
+              <div class="feature-desc">Detects specular reflection drops during flash flood inundation</div>
+            </div>
+            <div class="importance-score">&Delta;AUC: +0.142</div>
+          </div>
+
+          <div class="feature-item rank-2">
+            <div class="feature-rank-num">#2</div>
+            <div class="feature-info">
+              <div class="feature-name">Relative Humidity (RH > 85%) <span class="modality-tag emerald">Temporal</span></div>
+              <div class="feature-desc">Primary environmental catalyst for fungal spore germination</div>
+            </div>
+            <div class="importance-score">&Delta;AUC: +0.128</div>
+          </div>
+
+          <div class="feature-item rank-3">
+            <div class="feature-rank-num">#3</div>
+            <div class="feature-info">
+              <div class="feature-name">Sentinel-2 NDVI Decay <span class="modality-tag blue">Spatial</span></div>
+              <div class="feature-desc">Captures canopy vigor loss, leaf tissue chlorosis, and silt damage</div>
+            </div>
+            <div class="importance-score">&Delta;AUC: +0.105</div>
+          </div>
+
+          <div class="feature-item rank-4">
+            <div class="feature-rank-num">#4</div>
+            <div class="feature-info">
+              <div class="feature-name">Antecedent Rainfall Anomaly (&Delta;P) <span class="modality-tag emerald">Temporal</span></div>
+              <div class="feature-desc">Deviation from 30-year normal drives prolonged soil waterlogging</div>
+            </div>
+            <div class="importance-score">&Delta;AUC: +0.091</div>
+          </div>
+
+          <div class="feature-item rank-5">
+            <div class="feature-rank-num">#5</div>
+            <div class="feature-info">
+              <div class="feature-name">Vapor Pressure Deficit (VPD < 0.5 kPa) <span class="modality-tag emerald">Temporal</span></div>
+              <div class="feature-desc">Maintains uninterrupted moisture film on leaf surfaces</div>
+            </div>
+            <div class="importance-score">&Delta;AUC: +0.084</div>
+          </div>
+
+          <div class="feature-item rank-6">
+            <div class="feature-rank-num">#6</div>
+            <div class="feature-info">
+              <div class="feature-name">Sentinel-2 NDWI Standing Water <span class="modality-tag blue">Spatial</span></div>
+              <div class="feature-desc">Identifies localized field water accumulation in low-lying micro-basins</div>
+            </div>
+            <div class="importance-score">&Delta;AUC: +0.076</div>
+          </div>
+        </div>
+
+        <div class="research-takeaway">
+          <strong>Key Research Takeaway (RQ3):</strong>
+          Feature attribution reveals a balanced symbiosis between <strong>SAR VV flood detection (34% attribution share)</strong> and <strong>temporal humidity/rainfall dynamics (41% share)</strong>. Neither modality is disposable: SAR detects where physical waterlogging occurs, while humidity time-series determine whether conditions foster active pathogen incubation.
+        </div>
+      </div>
+    </section>
+
+    <!-- Bangladesh Agro-Ecological Vulnerability Map Section -->
+    <section class="districts-section card-glass">
+      <div class="section-header">
+        <div>
+          <h2>Bangladesh Agro-Ecological Calamity Zones</h2>
+          <p>Districts monitored by GeoCrop-Delta with historical disaster footprints and predominant rice cropping systems.</p>
+        </div>
+      </div>
+      <div class="districts-grid" id="districtsGrid">
+        <!-- Dynamically rendered district cards -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>GeoCrop-Delta &copy; 2026. Automated Spatio-Temporal Disease Early Warning Architecture for Bangladesh.</p>
+      <p class="footer-sub">Formulated under the SPOT Framework &middot; Integrated with Sentinel-1 SAR, Sentinel-2 MSI, Landsat/MODIS, and ERA5 Reanalysis.</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

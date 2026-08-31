@@ -1,0 +1,25 @@
+# Core Deep Learning Framework
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Scientific Computing & Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.2.0
+
+# Remote Sensing & Geospatial APIs (Optional for live extraction)
+earthengine-api>=0.1.350
+requests>=2.28.0
+
+# Visualization & Reporting
+matplotlib>=3.7.0
+pyyaml>=6.0
+
+# Interactive Web Application & Serving
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+
+# Testing & Quality Assurance
+pytest>=7.3.0
